@@ -1,10 +1,92 @@
+<!DOCTYPE html>
 <html>
-<head><title>AI-Powered Sales Analytics Dashboard</title></head>
-<body style="font-family:Arial; text-align:center; padding:50px;">
-<h1>AI-Powered Sales Analytics Dashboard</h1>
-<p>Power BI Project by Aneri Thakar</p>
-<a href="https://github.com/anu20063/AI-Powered-Sales-Analytics-Dashboard-using-Power-BI">View Project on GitHub</a>
-<br><br>
-<p>This project contains Sales Dashboard, Synopsis, Report and Presentation.</p>
+<head>
+<title>SalesAI - AI Powered Sales Analytics</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#0F0F1A;color:white}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.logo{font-weight:800;font-size:20px}
+.logo span{color:#A78BFA}
+.nav a{background:#8B5CF6;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold}
+.hero{padding:28px 20px 10px;text-align:center}
+.hero h1{font-size:32px;line-height:1.2}
+.hero h1 span{background:linear-gradient(90deg,#A78BFA,#F472B6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#A1A1AA;margin-top:10px;font-size:14px;line-height:1.5}
+.card{background:#1E1E2E;margin:16px;border-radius:20px;padding:18px;border:1px solid #2E2E45}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:#2A2A3E;padding:14px;border-radius:14px}
+.kpi small{color:#A1A1AA}
+.kpi b{display:block;font-size:19px;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;color:#34D399}
+.chatbox{background:#2A2A3E;border-radius:14px;padding:12px;margin-top:12px}
+.msg{background:#8B5CF6;padding:10px 12px;border-radius:14px 14px 14px 2px;font-size:14px;line-height:1.4;margin-bottom:10px}
+.inputrow{display:flex;gap:8px}
+.inputrow input{flex:1;background:#1E1E2E;border:1px solid #3A3A55;color:white;padding:11px;border-radius:20px;outline:none}
+.inputrow button{background:#EC4899;border:none;color:white;padding:11px 16px;border-radius:20px;font-weight:bold}
+.bar{margin:8px 0}
+.bar label{font-size:12px;color:#C4B5FD;display:flex;justify-content:space-between}
+.bar div{height:10px;background:#3A3A55;border-radius:10px;margin-top:4px;overflow:hidden}
+.bar div i{display:block;height:100%;background:linear-gradient(90deg,#8B5CF6,#EC4899)}
+.btn{display:block;text-align:center;background:white;color:black;padding:14px;border-radius:14px;text-decoration:none;font-weight:800;margin-top:12px}
+.btn2{background:#8B5CF6;color:white}
+.foot{text-align:center;color:#71717A;font-size:12px;padding:10px 20px 25px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="logo">Sales<span>AI</span> 🤖</div><a href="https://github.com/anu20063/AI-Powered-Sales-Analytics-Dashboard-using-Power-BI">GitHub ↗</a></div>
+
+<div class="hero">
+<h1>Ask Anything About<br><span>Your Sales.</span></h1>
+<p>AI-Powered Sales Analytics Dashboard<br>Using Power BI | By Aneri Thakar</p>
+</div>
+
+<div class="card">
+<div class="kpis">
+<div class="kpi"><small>💰 Total Revenue</small><b>₹ 12.4 Lakh</b><i>▲ 18.2% vs last month</i></div>
+<div class="kpi"><small>📦 Total Orders</small><b>1,284</b><i>▲ 12.5% growth</i></div>
+<div class="kpi"><small>👥 Customers</small><b>842</b><i>▲ 8.1% new</i></div>
+<div class="kpi"><small>⭐ Top Region</small><b>West Zone</b><i>42% of sales</i></div>
+</div>
+</div>
+
+<div class="card">
+<h3 style="margin-bottom:8px">💬 Ask SalesAI</h3>
+<div class="chatbox">
+<div class="msg" id="aiMsg">Hi Aneri! 👋 Hu tamari Sales AI chu. Mane pucho - "Best product kon?" ke "Best region?"</div>
+<div class="inputrow">
+<input id="q" placeholder="Type... e.g. Best product?">
+<button onclick="ask()">Send</button>
+</div>
+</div>
+<p style="font-size:12px;color:#A1A1AA;margin-top:10px">Try: best product / best region / revenue / top customer</p>
+</div>
+
+<div class="card">
+<h3>📊 Region Wise Sales</h3>
+<div class="bar"><label><span>West</span><span>42%</span></label><div><i style="width:42%"></i></div></div>
+<div class="bar"><label><span>North</span><span>28%</span></label><div><i style="width:28%"></i></div></div>
+<div class="bar"><label><span>South</span><span>18%</span></label><div><i style="width:18%"></i></div></div>
+<div class="bar"><label><span>East</span><span>12%</span></label><div><i style="width:12%"></i></div></div>
+<a class="btn" href="https://github.com/anu20063/AI-Powered-Sales-Analytics-Dashboard-using-Power-BI">View Power BI Project ↗</a>
+<a class="btn btn2" href="https://github.com/anu20063/AI-Powered-Sales-Analytics-Dashboard-using-Power-BI">Download Dashboard</a>
+</div>
+
+<div class="foot">Made with ❤️ by Aneri Thakar | EduBridge Project</div>
+
+<script>
+function ask(){
+let v=document.getElementById('q').value.toLowerCase();
+let m=document.getElementById('aiMsg');
+if(v.includes('product')) m.innerText="🏆 Best Product: Laptop - ₹4.2 Lakh sales! 2nd ma Mobile che.";
+else if(v.includes('region')) m.innerText="🌍 Best Region: West Zone - 42% sales! Mumbai ma sauthi vadhu sales thay che.";
+else if(v.includes('revenue')||v.includes('sales')) m.innerText="💰 Total Revenue: ₹12.4 Lakh! Last month karta 18.2% vadhu che. Great growth!";
+else if(v.includes('customer')) m.innerText="👥 Top Customer: 842 customers che, ema 120 repeat customers che.";
+else if(v=="") m.innerText="Kasu lakho to! 😊 e.g. Best product?";
+else m.innerText="Hmm! 🤔 Aa data mujab - West Region ane Laptop product sauthi best che. Biju pucho - best product / region / revenue";
+document.getElementById('q').value="";
+}
+</script>
 </body>
-</html>w
+</html>
